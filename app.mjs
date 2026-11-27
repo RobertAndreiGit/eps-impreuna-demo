@@ -47,7 +47,8 @@ function render(){if(!S)return;const [p,id]=route(), k=p+'/'+id,changed=k!==rend
  if(p==='birou'){
    const e=byId(deskEvent)||S.events[0], box=document.createElement('div');box.className='shareBox';
    box.innerHTML=`<button class="textBtn" data-share>Copiază invitația ↗</button> · ${link('eveniment/'+ref(e.id),'Vezi fișa publică →','textBtn')}<p class="sub">Invitația distribuie fișa evenimentului. Stocul este simulat separat în fiecare browser.</p><input data-invite-url hidden readonly aria-label="Adresa invitației">`;
-   box.querySelector('input').value=invitationURL(e);main.querySelector('.deskPanel').append(box)
+   box.querySelector('input').value=invitationURL(e);main.querySelector('.deskPanel').append(box);
+   main.querySelector('.deskPanel').insertAdjacentHTML('beforeend','<div class="rule"><a class="textBtn" href="./repetitie.html"><u>Repetiție de on-sale</u></a><p class="sub">Simulează deschiderea vânzărilor și vezi câte bilete se emit dacă plățile se întrerup.</p></div>')
  }
  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===({eveniment:'agenda',grup:'bilete'}[p]||p))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(changed){window.scrollTo(0,0);main.focus({preventScroll:true})}else if(focusKey){const el=[...main.querySelectorAll('a,button,input,select')].find(x=>x.outerHTML.split('>')[0]===focusKey)||(focused.name&&[...main.querySelectorAll('input')].find(x=>x.name===focused.name&&x.id===focused.id));el?.focus({preventScroll:true});if(el&&selection)el.setSelectionRange(...selection)}
